@@ -2418,6 +2418,10 @@ html, body {
   
         </div>  
 
+
+
+      </div><!-- /paywall -->
+
       <!-- ═══ SCREEN: COMMITMENT ═══ -->
       <div id="commitment" class="screen" style="background:linear-gradient(160deg,#060E1C 0%,#0B1F3B 100%);">
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;">
@@ -2445,9 +2449,7 @@ html, body {
             </button>
           </div>
         </div>
-      </div><!-- /commitment -->
-
-      </div><!-- /paywall -->  
+      </div><!-- /commitment -->  
   
   
       <!-- ═══ SCREEN H: SIGN UP ═══ -->  
@@ -3978,6 +3980,8 @@ function showReviewModal() {
 function dismissReview() {
   const modal = document.getElementById('reviewModal');
   if (modal) modal.style.display = 'none';
+  // Move user forward automatically after dismissing
+  setTimeout(() => startProcessing(), 300);
 }
 
 const reviewLabels = ['', 'Not very accurate', 'Somewhat accurate', 'Pretty good', 'Very accurate', 'Spot on!'];
@@ -3998,7 +4002,12 @@ function selectStar(val) {
 function submitReview() {
   const btn = document.getElementById('reviewSubmitBtn');
   if (btn) { btn.textContent = 'Thanks! ✓'; btn.style.background = 'var(--success)'; }
-  setTimeout(() => dismissReview(), 900);
+  // Dismiss after short delay then proceed
+  setTimeout(() => {
+    const modal = document.getElementById('reviewModal');
+    if (modal) modal.style.display = 'none';
+    startProcessing();
+  }, 900);
 }
 
 function softSkipPaywall() {
@@ -4052,4 +4061,4 @@ function handleStatusTap() {
   </div>
 
 </body>  
-</html>  
+</html>
